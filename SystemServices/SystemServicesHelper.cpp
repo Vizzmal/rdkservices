@@ -221,6 +221,26 @@ namespace WPEFramework {
             }
             return status;
         }
+
+        /***
+         * @brief   : Maps a raw build_type string from getDeviceDetails.sh to a
+         *            standardized firmwareBuildType enum value.
+         *            "PROD" or "VBN" (case-insensitive) -> "release"
+         *            "DEV" or "QA"  (case-insensitive) -> "debug"
+         *            Anything else (including empty/unrecognized)  -> "engineering"
+         */
+        std::string mapBuildTypeToFirmwareBuildType(const std::string& buildType)
+        {
+            std::string upper = buildType;
+            std::transform(upper.begin(), upper.end(), upper.begin(), ::toupper);
+
+            if (upper.find("PROD") != std::string::npos || upper.find("VBN") != std::string::npos) {
+                return "release";
+            } else if (upper.find("DEV") != std::string::npos || upper.find("QA") != std::string::npos) {
+                return "debug";
+            }
+            return "engineering";
+        }
     } //namespace Plugin
 } //namespace WPEFramework
 

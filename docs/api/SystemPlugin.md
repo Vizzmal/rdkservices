@@ -487,6 +487,7 @@ No Events
 | :-------- | :-------- | :-------- |
 | result | object |  |
 | result.estb_mac | string | Value for the specified key name |
+| result.firmwareBuildType | string | The firmware build type (must be one of the following: *release*, *debug*, *engineering*) |
 | result.success | boolean | Whether the request succeeded |
 
 ### Example
@@ -514,6 +515,7 @@ No Events
     "id": 42,
     "result": {
         "estb_mac": "20:F1:9E:EE:62:08",
+        "firmwareBuildType": "release",
         "success": true
     }
 }

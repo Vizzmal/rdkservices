@@ -1102,6 +1102,9 @@ namespace WPEFramework {
                             else if (key == "cableCardVersion") {
                                 response["cable_card_firmware_version"] = value;
                             }
+                            else if (key == "build_type") {
+                                response["firmwareBuildType"] = mapBuildTypeToFirmwareBuildType(value);
+                            }
                             else if (key == "model_number") {
                                 model_number = value;
                             }

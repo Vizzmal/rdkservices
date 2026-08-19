@@ -124,6 +124,7 @@ This method takes no parameters.
 | result.build_type | string | The device build type |
 | result.estb_mac | string | The embedded set-top box MAC address |
 | result.eth_mac | string | The Ethernet MAC address |
+| result.firmwareBuildType | string | The firmware build type (must be one of the following: *release*, *debug*, *engineering*) |
 | result.imageVersion | string | The build image version |
 | result.version | string | The version |
 | result.software_version | string | The software version |
@@ -157,6 +158,7 @@ This method takes no parameters.
         "build_type": "VBN",
         "estb_mac": "A8:11:XX:FD:0C:XX",
         "eth_mac": "A8:11:XX:FD:0C:XX",
+        "firmwareBuildType": "release",
         "imageVersion": "AX061AEI_VBN_2003_sprint_20200507224225sdy",
         "version": "X061AEI_VBN_2003_sprint_20200507224225sdy",
         "software_version": "AX061AEI_VBN_2003_sprint_20200507224225sdy",

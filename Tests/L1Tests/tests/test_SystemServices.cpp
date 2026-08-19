@@ -3023,7 +3023,7 @@ TEST_F(SystemServicesTest, getDeviceInfoSuccess_onQueryParameterHasNoLabelParam)
      file.Write(deviceInfoContent, sizeof(deviceInfoContent));
 
      EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{}"), response));
-     EXPECT_EQ(response, _T("{\"make\":\"SKY\",\"bluetooth_mac\":\"D4:52:EE:32:A3:B2\",\"boxIP\":\"192.168.1.0\",\"build_type\":\"VBN\",\"estb_mac\":\"D4:52:EE:32:A3:B0\",\"eth_mac\":\"D4:52:EE:32:A3:B0\",\"friendly_id\":\"\",\"imageVersion\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"software_version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"model_number\":\"SKXI11ANS\",\"wifi_mac\":\"D4:52:EE:32:A3:B1\",\"success\":true}"));
+     EXPECT_EQ(response, _T("{\"make\":\"SKY\",\"bluetooth_mac\":\"D4:52:EE:32:A3:B2\",\"boxIP\":\"192.168.1.0\",\"build_type\":\"VBN\",\"firmwareBuildType\":\"release\",\"estb_mac\":\"D4:52:EE:32:A3:B0\",\"eth_mac\":\"D4:52:EE:32:A3:B0\",\"friendly_id\":\"\",\"imageVersion\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"software_version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"model_number\":\"SKXI11ANS\",\"wifi_mac\":\"D4:52:EE:32:A3:B1\",\"success\":true}"));
      file.Destroy();
 }
 
@@ -3072,7 +3072,7 @@ TEST_F(SystemServicesTest, getDeviceInfoSuccess_onNoValueForQueryParameter)
     file.Write(deviceInfoContent, sizeof(deviceInfoContent));
 
     EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{\"params\":}"), response));
-    EXPECT_EQ(response, _T("{\"make\":\"SKY\",\"bluetooth_mac\":\"D4:52:EE:32:A3:B2\",\"boxIP\":\"192.168.1.0\",\"build_type\":\"VBN\",\"estb_mac\":\"D4:52:EE:32:A3:B0\",\"eth_mac\":\"D4:52:EE:32:A3:B0\",\"friendly_id\":\"\",\"imageVersion\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"software_version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"model_number\":\"SKXI11ANS\",\"wifi_mac\":\"D4:52:EE:32:A3:B1\",\"success\":true}"));
+    EXPECT_EQ(response, _T("{\"make\":\"SKY\",\"bluetooth_mac\":\"D4:52:EE:32:A3:B2\",\"boxIP\":\"192.168.1.0\",\"build_type\":\"VBN\",\"firmwareBuildType\":\"release\",\"estb_mac\":\"D4:52:EE:32:A3:B0\",\"eth_mac\":\"D4:52:EE:32:A3:B0\",\"friendly_id\":\"\",\"imageVersion\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"software_version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"model_number\":\"SKXI11ANS\",\"wifi_mac\":\"D4:52:EE:32:A3:B1\",\"success\":true}"));
     file.Destroy();
 }
 
@@ -3120,16 +3120,145 @@ TEST_F(SystemServicesTest, getDeviceInfoSuccess_OnSpecificKeyValueParsing)
     file.Write(deviceInfoContent, sizeof(deviceInfoContent));
 
     EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{\"params\":}"), response));
-    EXPECT_EQ(response, _T("{\"make\":\"SKY\",\"bluetooth_mac\":\"D4:52:EE:32:A3:B2\",\"boxIP\":\"192.168.1.0\",\"build_type\":\"VBN\",\"estb_mac\":\"D4:52:EE:32:A3:B0\",\"eth_mac\":\"D4:52:EE:32:A3:B0\",\"friendly_id\":\"\",\"imageVersion\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"software_version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"model_number\":\"SKXI11ANS\",\"wifi_mac\":\"D4:52:EE:32:A3:B1\",\"success\":true}"));
+    EXPECT_EQ(response, _T("{\"make\":\"SKY\",\"bluetooth_mac\":\"D4:52:EE:32:A3:B2\",\"boxIP\":\"192.168.1.0\",\"build_type\":\"VBN\",\"firmwareBuildType\":\"release\",\"estb_mac\":\"D4:52:EE:32:A3:B0\",\"eth_mac\":\"D4:52:EE:32:A3:B0\",\"friendly_id\":\"\",\"imageVersion\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"software_version\":\"SKXI11ANS_VBN_23Q1_sprint_20230129224229sdy_SYNA_CI\",\"model_number\":\"SKXI11ANS\",\"wifi_mac\":\"D4:52:EE:32:A3:B1\",\"success\":true}"));
     file.Destroy();
 }
 
 /*Test cases for getDeviceInfo ends here*/
 
+TEST_F(SystemServicesTest, getDeviceInfoSuccess_firmwareBuildTypeRelease_onBuildTypeVBN)
+{
+    const string deviceInfoScript = _T("/lib/rdk/getDeviceDetails.sh");
+    const uint8_t deviceInfoContent[] = "echo \"build_type=VBN\"\n";
+
+    ON_CALL(*p_wrapsImplMock, popen(::testing::_, ::testing::_))
+        .WillByDefault(::testing::Invoke(
+           [&](const char* command, const char* type) -> FILE* {
+                return __real_popen(command, type);
+            }));
+
+    ofstream propFile("/etc/device.properties");
+    propFile << "MFG_NAME=SKY";
+    propFile.close();
+
+    Core::File file(deviceInfoScript);
+    file.Create();
+    file.Write(deviceInfoContent, sizeof(deviceInfoContent));
+
+    EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{}"), response));
+    JsonObject resp;
+    resp.FromString(response);
+    EXPECT_EQ(resp["firmwareBuildType"].String(), string("release"));
+    file.Destroy();
+}
+
+TEST_F(SystemServicesTest, getDeviceInfoSuccess_firmwareBuildTypeRelease_onBuildTypePROD)
+{
+    const string deviceInfoScript = _T("/lib/rdk/getDeviceDetails.sh");
+    const uint8_t deviceInfoContent[] = "echo \"build_type=PROD\"\n";
+
+    ON_CALL(*p_wrapsImplMock, popen(::testing::_, ::testing::_))
+        .WillByDefault(::testing::Invoke(
+           [&](const char* command, const char* type) -> FILE* {
+                return __real_popen(command, type);
+            }));
+
+    ofstream propFile("/etc/device.properties");
+    propFile << "MFG_NAME=SKY";
+    propFile.close();
+
+    Core::File file(deviceInfoScript);
+    file.Create();
+    file.Write(deviceInfoContent, sizeof(deviceInfoContent));
+
+    EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{}"), response));
+    JsonObject resp;
+    resp.FromString(response);
+    EXPECT_EQ(resp["firmwareBuildType"].String(), string("release"));
+    file.Destroy();
+}
+
+TEST_F(SystemServicesTest, getDeviceInfoSuccess_firmwareBuildTypeDebug_onBuildTypeDEV)
+{
+    const string deviceInfoScript = _T("/lib/rdk/getDeviceDetails.sh");
+    const uint8_t deviceInfoContent[] = "echo \"build_type=DEV\"\n";
+
+    ON_CALL(*p_wrapsImplMock, popen(::testing::_, ::testing::_))
+        .WillByDefault(::testing::Invoke(
+           [&](const char* command, const char* type) -> FILE* {
+                return __real_popen(command, type);
+            }));
+
+    ofstream propFile("/etc/device.properties");
+    propFile << "MFG_NAME=SKY";
+    propFile.close();
+
+    Core::File file(deviceInfoScript);
+    file.Create();
+    file.Write(deviceInfoContent, sizeof(deviceInfoContent));
+
+    EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{}"), response));
+    JsonObject resp;
+    resp.FromString(response);
+    EXPECT_EQ(resp["firmwareBuildType"].String(), string("debug"));
+    file.Destroy();
+}
+
+TEST_F(SystemServicesTest, getDeviceInfoSuccess_firmwareBuildTypeDebug_onBuildTypeQA)
+{
+    const string deviceInfoScript = _T("/lib/rdk/getDeviceDetails.sh");
+    const uint8_t deviceInfoContent[] = "echo \"build_type=QA\"\n";
+
+    ON_CALL(*p_wrapsImplMock, popen(::testing::_, ::testing::_))
+        .WillByDefault(::testing::Invoke(
+           [&](const char* command, const char* type) -> FILE* {
+                return __real_popen(command, type);
+            }));
+
+    ofstream propFile("/etc/device.properties");
+    propFile << "MFG_NAME=SKY";
+    propFile.close();
+
+    Core::File file(deviceInfoScript);
+    file.Create();
+    file.Write(deviceInfoContent, sizeof(deviceInfoContent));
+
+    EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{}"), response));
+    JsonObject resp;
+    resp.FromString(response);
+    EXPECT_EQ(resp["firmwareBuildType"].String(), string("debug"));
+    file.Destroy();
+}
+
+TEST_F(SystemServicesTest, getDeviceInfoSuccess_firmwareBuildTypeEngineering_onUnrecognizedBuildType)
+{
+    const string deviceInfoScript = _T("/lib/rdk/getDeviceDetails.sh");
+    const uint8_t deviceInfoContent[] = "echo \"build_type=ENG\"\n";
+
+    ON_CALL(*p_wrapsImplMock, popen(::testing::_, ::testing::_))
+        .WillByDefault(::testing::Invoke(
+           [&](const char* command, const char* type) -> FILE* {
+                return __real_popen(command, type);
+            }));
+
+    ofstream propFile("/etc/device.properties");
+    propFile << "MFG_NAME=SKY";
+    propFile.close();
+
+    Core::File file(deviceInfoScript);
+    file.Create();
+    file.Write(deviceInfoContent, sizeof(deviceInfoContent));
+
+    EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{}"), response));
+    JsonObject resp;
+    resp.FromString(response);
+    EXPECT_EQ(resp["firmwareBuildType"].String(), string("engineering"));
+    file.Destroy();
+}
+
 /*******************************************************************************************************************
  * Test function for :requestSystemReboot
  * requestSystemReboot :
- *                Requests that the system performs a reboot of the set-top box.
  *                Triggering onRebootRequest event.
  *
  *                @return IARM BUS status and Whether the request succeeded.
