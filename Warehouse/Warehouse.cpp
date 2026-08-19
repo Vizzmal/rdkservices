@@ -438,6 +438,19 @@ namespace WPEFramework
                     }
                     else if (key == "cableCardVersion")
                         params["cable_card_firmware_version"] = value;
+                    else if (key == "build_type")
+                    {
+                        /* Mapping must stay in sync with mapBuildTypeToFirmwareBuildType in
+                         * SystemServices/SystemServicesHelper.cpp */
+                        std::string upper = value;
+                        std::transform(upper.begin(), upper.end(), upper.begin(), ::toupper);
+                        if (upper.find("PROD") != std::string::npos || upper.find("VBN") != std::string::npos)
+                            params["firmwareBuildType"] = std::string("release");
+                        else if (upper.find("DEV") != std::string::npos || upper.find("QA") != std::string::npos)
+                            params["firmwareBuildType"] = std::string("debug");
+                        else
+                            params["firmwareBuildType"] = std::string("engineering");
+                    }
                 }
             }
         }

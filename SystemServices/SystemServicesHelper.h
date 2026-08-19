@@ -181,6 +181,7 @@ namespace WPEFramework {
         string getModel();
         string convertCase(string str);
         bool convert(string str3,string firm);
+        std::string mapBuildTypeToFirmwareBuildType(const std::string& buildType);
     } //namespace Plugin
 } //namespace WPEFramework
 
