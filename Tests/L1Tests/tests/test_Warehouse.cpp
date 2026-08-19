@@ -766,9 +766,94 @@ TEST_F(WarehouseInitializedTest, getDeviceInfo)
                             "\"software_version\":\"ABCADS_VBN_2022010101sdy__MH_SPLASH_TEST_2\","
                             "\"model_number\":\"ABC123ADS\","
                             "\"wifi_mac\":\"12:34:56:78:90:AB\","
+                            "\"firmwareBuildType\":\"engineering\","
                             "\"success\":true"
                             "}"));
 
+    file.Destroy();
+}
+
+TEST_F(WarehouseInitializedTest, getDeviceInfo_firmwareBuildType_release)
+{
+    const string deviceInfoScript = _T("/lib/rdk/getDeviceDetails.sh");
+    const uint8_t deviceInfoContent[] = "echo \"imageVersion=PROD_release_build\n"
+                                    "build_type=prod\"\n";
+
+    ON_CALL(*p_wrapsImplMock, popen(::testing::_, ::testing::_))
+        .WillByDefault(::testing::Invoke(
+            [&](const char* command, const char* type) -> FILE* {
+                EXPECT_EQ(string(command), string(_T("sh /lib/rdk/getDeviceDetails.sh read")));
+                return __real_popen(command, type);
+            }));
+    ON_CALL(*p_wrapsImplMock, pclose(::testing::_))
+        .WillByDefault(::testing::Invoke(
+            [&](FILE* pipe){
+                return __real_pclose(pipe);
+            }));
+
+    Core::File file(deviceInfoScript);
+    file.Create();
+    file.Write(deviceInfoContent, sizeof(deviceInfoContent));
+    EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{}"), response));
+    JsonObject result;
+    result.FromString(response);
+    EXPECT_EQ(result["firmwareBuildType"].String(), _T("release"));
+    file.Destroy();
+}
+
+TEST_F(WarehouseInitializedTest, getDeviceInfo_firmwareBuildType_debug)
+{
+    const string deviceInfoScript = _T("/lib/rdk/getDeviceDetails.sh");
+    const uint8_t deviceInfoContent[] = "echo \"imageVersion=DEV_debug_build\n"
+                                    "build_type=dev\"\n";
+
+    ON_CALL(*p_wrapsImplMock, popen(::testing::_, ::testing::_))
+        .WillByDefault(::testing::Invoke(
+            [&](const char* command, const char* type) -> FILE* {
+                EXPECT_EQ(string(command), string(_T("sh /lib/rdk/getDeviceDetails.sh read")));
+                return __real_popen(command, type);
+            }));
+    ON_CALL(*p_wrapsImplMock, pclose(::testing::_))
+        .WillByDefault(::testing::Invoke(
+            [&](FILE* pipe){
+                return __real_pclose(pipe);
+            }));
+
+    Core::File file(deviceInfoScript);
+    file.Create();
+    file.Write(deviceInfoContent, sizeof(deviceInfoContent));
+    EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{}"), response));
+    JsonObject result;
+    result.FromString(response);
+    EXPECT_EQ(result["firmwareBuildType"].String(), _T("debug"));
+    file.Destroy();
+}
+
+TEST_F(WarehouseInitializedTest, getDeviceInfo_firmwareBuildType_engineering)
+{
+    const string deviceInfoScript = _T("/lib/rdk/getDeviceDetails.sh");
+    const uint8_t deviceInfoContent[] = "echo \"imageVersion=VBN_eng_build\n"
+                                    "build_type=VBN\"\n";
+
+    ON_CALL(*p_wrapsImplMock, popen(::testing::_, ::testing::_))
+        .WillByDefault(::testing::Invoke(
+            [&](const char* command, const char* type) -> FILE* {
+                EXPECT_EQ(string(command), string(_T("sh /lib/rdk/getDeviceDetails.sh read")));
+                return __real_popen(command, type);
+            }));
+    ON_CALL(*p_wrapsImplMock, pclose(::testing::_))
+        .WillByDefault(::testing::Invoke(
+            [&](FILE* pipe){
+                return __real_pclose(pipe);
+            }));
+
+    Core::File file(deviceInfoScript);
+    file.Create();
+    file.Write(deviceInfoContent, sizeof(deviceInfoContent));
+    EXPECT_EQ(Core::ERROR_NONE, handler.Invoke(connection, _T("getDeviceInfo"), _T("{}"), response));
+    JsonObject result;
+    result.FromString(response);
+    EXPECT_EQ(result["firmwareBuildType"].String(), _T("engineering"));
     file.Destroy();
 }
 

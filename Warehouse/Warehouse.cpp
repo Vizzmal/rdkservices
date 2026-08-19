@@ -438,6 +438,21 @@ namespace WPEFramework
                     }
                     else if (key == "cableCardVersion")
                         params["cable_card_firmware_version"] = value;
+                    else if (key == "build_type")
+                    {
+                        // Map RDK build_type values to firmwareBuildType:
+                        // "prod" -> "release", "dev" -> "debug", all others -> "engineering"
+                        std::string buildType = value;
+                        std::transform(buildType.begin(), buildType.end(), buildType.begin(), ::tolower);
+                        std::string firmwareBuildType;
+                        if (buildType == "prod")
+                            firmwareBuildType = "release";
+                        else if (buildType == "dev")
+                            firmwareBuildType = "debug";
+                        else
+                            firmwareBuildType = "engineering";
+                        params["firmwareBuildType"] = firmwareBuildType;
+                    }
                 }
             }
         }
